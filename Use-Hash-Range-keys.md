@@ -1,6 +1,6 @@
 Using a `Range` and `Hash` as a combined key requires a little bit more code to leverage AWS SDK for DynamoDB and Spring-Data:
 
-* In your entity have a field annotated with `@Id` referencing a custom "key" class - and exposes the attributes as direct getters/setter with the `@DynamoDBHashKey` / `@DynamoDBRangeKey` annotation. This is required as the DynamoDB mapper (by the AWS SDK) does not walk the class hierarchy.
+* In your entity have a field annotated with `@Id` referencing a custom "key" class - and exposes the attributes as direct getters/setter with the `@DynamoDBHashKey` / `@DynamoDBRangeKey` annotation including the column configuration.
 ```java
 @DynamoDBTable
 public class Playlist {
@@ -34,14 +34,15 @@ public class Playlist {
 	}    
 ```
 
-* The key class itself has only the hash and range member fields - without any annotation. It is not required as this class is never considered by DynamoDB and is only used by Spring-Data to have a unique identifier (and other Spring modules like caching).
+* The key class itself has only the hash and range member fields including the `@DynamoDBHashKey` / `@DynamoDBRangehKey`  annotation *again* - this time without table column configuration.
 ```java
 public class PlaylistId implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private String userName;
 	private String playlistName;
-	
+
+	@DynamoDBHashKey
 	public String getUserName() {
 		return userName;
 	}
@@ -50,6 +51,7 @@ public class PlaylistId implements Serializable {
 		this.userName = userName;
 	}
 
+	@DynamoDBRangeKey
 	public String getPlaylistName() {
 		return playlistName;
 	}
