@@ -1,6 +1,6 @@
 Using a `Range` and `Hash` as a combined key requires a little bit more code to leverage AWS SDK for DynamoDB and Spring-Data:
 
-* In your entity have a field annotated with `@Id` referencing a custom "key" class - and exposes the attributes as direct getters/setter with the `@DynamoDBHashKey` / `@DynamoDBRangeKey` annotation including the column configuration.
+* In the entity have a field annotated with `@Id` referencing a custom "key" class - and exposes the attributes as direct getters/setter with the `@DynamoDBHashKey` / `@DynamoDBRangeKey` annotation including the column configuration.
 ```java
 @DynamoDBTable
 public class Playlist {
@@ -62,7 +62,7 @@ public class PlaylistId implements Serializable {
 }
 ```
 
- * This also means that the generic for your Repository have to be updated to the new "key" class.
+ * This also means that the generic for the Repository have to be updated to the new "key" class.
 ```java
 public interface PlaylistRepository extends CrudRepository<Playlist, PlaylistId> {
 }
