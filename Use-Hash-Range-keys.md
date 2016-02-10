@@ -68,7 +68,7 @@ public interface PlaylistRepository extends CrudRepository<Playlist, PlaylistId>
 }
 ```
 
-An example can be found in [this test case](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/RangeHashKeyIT.java) with the entity class [Playlist](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/Playlist.java) / ID class [PlaylistId](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/PlaylistId.java).
+An example can be found in [this test case](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/HashRangeKeyIT.java) with the entity class [Playlist](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/Playlist.java) / ID class [PlaylistId](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/PlaylistId.java).
 
 The background for this mumbojumbo is that Spring-Data requires to have a dedicated entity representing the key. As the Repository.find() method takes exactly one argument - T from the specific derived repository.
 Therefore the two fields, which constitute the key, have to be wrapped up in a single entity - the "key class" depicted above.
