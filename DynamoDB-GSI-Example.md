@@ -1,4 +1,4 @@
-This is an example showing how to use spring-data-dynamodb to create a domain model and a repository class that will perform query's on a global secondary index.  We will build on the example provided in the [DyanmoDB Hash Key Example](derjust/spring-data-dynamodb/wiki/DynamoDB-Hash-Key-Example) which creates a DynamoDB table that stores customer information for a shopping cart system.  It is a good idea to read through that example first.
+This is an example showing how to use spring-data-dynamodb to create a domain model and a repository class that will perform query's on a global secondary index.  We will build on the example provided in the [DynamoDB Hash Key Example](derjust/spring-data-dynamodb/wiki/DynamoDB-Hash-Key-Example) which creates a DynamoDB table that stores customer information for a shopping cart system.  It is a good idea to read through that example first.
 
 ### Dynamo DB Table
 
@@ -120,7 +120,7 @@ The only difference from the previous example is the addition of the @DynamoDBIn
 
 ### Repository
 
-Finally, we will add a new method to the CustomerRespository class using the spring-data "findBy" formatting to indicate which fields to search upon.  Here is what the CustomerRepository class looks like now:
+Finally, we will add a new method to the CustomerRepository class using the spring-data "findBy" formatting to indicate which fields to search upon.  Here is what the CustomerRepository class looks like now:
 
 ```java
 public interface CustomerRepository extends CrudRepository<Customer, String> {
@@ -128,4 +128,4 @@ public interface CustomerRepository extends CrudRepository<Customer, String> {
 }
 ```
 
-When spring-data-dynamodb is invoked through spring-data it will search for the @DynamoDBIndexHashKey annotation on the emailAddress field.  When it finds it with an index name it will create and send a Query request to DynamoDB.  Spring-data-dynamodb will create and send a Scan reqeuest to DynamoDB if the @DynamoDBIndexHashKey annotation was not found and there is an @EnableScan annotation on either the CustomerRepository class or on the findbyEmailAddress method.
+When spring-data-dynamodb is invoked through spring-data it will search for the @DynamoDBIndexHashKey annotation on the emailAddress field.  When it finds it with an index name it will create and send a Query request to DynamoDB.  Spring-data-dynamodb will create and send a Scan request to DynamoDB if the @DynamoDBIndexHashKey annotation was not found and there is an @EnableScan annotation on either the CustomerRepository class or on the findbyEmailAddress method.
