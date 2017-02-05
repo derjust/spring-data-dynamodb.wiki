@@ -34,7 +34,7 @@ The list above was created by referencing this [method](https://github.com/derju
 
 ## Partial Supported
 
-There is supported for Sort, but it will only work if it is performed on a RangeKey.
+There is support for Sort, but it will only work if it is performed on a RangeKey.
 
 ## Unsupported operators
 
