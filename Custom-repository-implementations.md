@@ -20,10 +20,11 @@ Everything that applies to regular DynamoDB repositories is still true & valid h
 
 ```java
 @EnableScan
-public interface DeviceValueRepository extends CrudRepository<DeviceValue, DeviceValueKey>, DeviceValueAdditionRepository {
+public interface DeviceValueRepository 
+       extends CrudRepository<DeviceValue, DeviceValueKey>,
+               DeviceValueAdditionRepository {
 
     List<DeviceValue> findAll();
-
 }
 ```
 
@@ -62,10 +63,12 @@ Afterwards the new, extended repository can be used as any other repository:
 private DeviceValueRepository repository;
 	
 public void callingMethod() {
-	// Call a standard method from the repository
-	repository.findAll();
-	// Call the custom-implemented method 
-	repository.fancyCustomMethod();
+
+    // Call a standard method from the repository
+    repository.findAll();
+
+    // Call the custom-implemented method 
+    repository.fancyCustomMethod();
 }
 ```
 
