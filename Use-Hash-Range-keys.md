@@ -1,6 +1,13 @@
+# Overview
 Using a `Range` and `Hash` as a combined key requires a little bit more code to leverage AWS SDK for DynamoDB and Spring-Data:
 
-* In the entity have a field annotated with `@Id` referencing a custom "key" class - and exposes the attributes as direct getters/setter with the `@DynamoDBHashKey` / `@DynamoDBRangeKey` annotation including the column configuration.
+In the entity have a field annotated with `@Id` referencing a custom "key" class - and exposes the attributes as direct getters/setter with the `@DynamoDBHashKey` / `@DynamoDBRangeKey` annotation including the column configuration.
+
+The background for this mumbojumbo is that Spring-Data requires to have a dedicated entity representing the key. As the `Repository.find()` method takes exactly one argument - `T` from the specific derived repository.
+Therefore the two fields, which constitute the key, have to be wrapped up in a single entity - the "key class" depicted above.
+
+# Example 
+## Domain class
 ```java
 @DynamoDBTable
 public class Playlist {
@@ -33,8 +40,8 @@ public class Playlist {
 		playlistId.setPlaylistName(playlistName);
 	}    
 ```
-
-* The key class itself has only the hash and range member fields including the `@DynamoDBHashKey` / `@DynamoDBRangehKey`  annotation *again* - this time without table column configuration.
+## Key class
+The key class itself has only the hash and range member fields including the `@DynamoDBHashKey` / `@DynamoDBRangehKey`  annotation *again* - this time without table column configuration.
 ```java
 public class PlaylistId implements Serializable {
 	private static final long serialVersionUID = 1L;
@@ -61,7 +68,7 @@ public class PlaylistId implements Serializable {
 	}
 }
 ```
-
+## Repository interface
  * This also means that the generic for the Repository have to be updated to the new "key" class.
 ```java
 public interface PlaylistRepository extends CrudRepository<Playlist, PlaylistId> {
@@ -70,5 +77,17 @@ public interface PlaylistRepository extends CrudRepository<Playlist, PlaylistId>
 
 An example can be found in [this test case](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/HashRangeKeyIT.java) with the entity class [Playlist](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/Playlist.java) / ID class [PlaylistId](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/PlaylistId.java).
 
-The background for this mumbojumbo is that Spring-Data requires to have a dedicated entity representing the key. As the Repository.find() method takes exactly one argument - T from the specific derived repository.
-Therefore the two fields, which constitute the key, have to be wrapped up in a single entity - the "key class" depicted above.
+## Common errors
+### No field annotated with interface `org.springframework.data.annotation.Id` found!
+This error message is the bottom line if something is not properly annotated.
+
+* You need a specialized class for your primary key. It needs 
+  * to implement `Serializable` (only before Spring 5.0/Spring-Data 2.0!) and 
+  * will have the fields, getters, and setters for your hash key field and range key field.
+* In your entity class, instead of the hash key field and range key field, you have a field that is an instance of the specialized key class mentioned above. You must annotate that field with Spring's `@Id` annotation, but do not provide a getter or setter.
+* Also in your entity class, do provide a getter and setter for your hash key field and range key field, even though your entity doesn't have those fields. You pass those through to the corresponding method on your primary key field.
+* Make sure to lazy-create your primary key field in the hash key and range key setters in the entity.
+* The hash key and range key getters in both your entity class and primary key class have to be annotated with `@DynamoDBHashKey` and `@DynamoDBRangeKey`, respectively. Yes, this is redundant.
+* Make sure that your repo uses the primary key class for the `ID` class, otherwise you'll get another weird error about something not being an instance of the right class.
+
+Do all of the above and the hash-key/range-ky combo will work properly.
