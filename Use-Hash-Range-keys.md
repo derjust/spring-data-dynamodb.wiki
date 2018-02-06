@@ -78,6 +78,10 @@ public interface PlaylistRepository extends CrudRepository<Playlist, PlaylistId>
 An example can be found in [this test case](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/HashRangeKeyIT.java) with the entity class [Playlist](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/Playlist.java) / ID class [PlaylistId](https://github.com/derjust/spring-data-dynamodb/blob/master/src/test/java/org/socialsignin/spring/data/dynamodb/domain/sample/PlaylistId.java).
 
 ## Common errors
+### ```DynamoDBMappingException: not supported; requires @DynamoDBTyped or @DynamoDBTypeConverted```
+Chances are that the `@Id` field has `get`ters/`set`ters: `DynamoDBMapper` now can't figure out how to serialize the `Key` class.
+The `@Id` field does not need `get`ters/`set`ters - please remove them: Spring-Data uses the annotated field directly - and `DynamoDBMapper` (should) care only for the `@DynamoDBHashKey`/`@DynamoDBRangeKey` properties
+
 ### No field annotated with interface `org.springframework.data.annotation.Id` found!
 This error message is the bottom line if something is not properly annotated.
 
@@ -85,7 +89,6 @@ This error message is the bottom line if something is not properly annotated.
   * to implement `Serializable` (only before Spring 5.0/Spring-Data 2.0!) and 
   * will have the fields, getters, and setters for your hash key field and range key field.
 * In your entity class, instead of the hash key field and range key field, you have a field that is an instance of the specialized key class mentioned above. You must annotate that field with Spring's `@Id` annotation, but **do not provide a `get`ter or `set`ter**.
-  * Otherwise a ```DynamoDBMappingException: not supported; requires @DynamoDBTyped or @DynamoDBTypeConverted``` will be thrown as `DynamoDBMapper` can't figure out how to serialize the `Key` class
 * Also in your entity class, do provide a getter and setter for your hash key field and range key field, even though your entity doesn't have those fields. You pass those through to the corresponding method on your primary key field.
 * Make sure to lazy-create your primary key field in the hash key and range key setters in the entity.
 * The hash key and range key getters in both your entity class and primary key class have to be annotated with `@DynamoDBHashKey` and `@DynamoDBRangeKey`, respectively. Yes, this is redundant.
