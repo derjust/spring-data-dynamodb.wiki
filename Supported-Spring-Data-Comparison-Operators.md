@@ -13,7 +13,7 @@ This is the list of supported comparison operators that spring-data-dynamodb sup
 
 spring-data | DynamoDB | Notes/Example
 --- | --- | ---
-IN | | Not sure which dynamodb mapping, but appears to check if a property exists in an array/collection.
+IN | EQ | (With OR concatenation)
 CONTAINING | CONTAINS | 
 STARTING_WITH | BEGINS_WITH |
 BETWEEN | BETWEEN |
