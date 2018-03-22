@@ -13,5 +13,6 @@ How-Tos and explanations relevant during the implementation of DynamoDB solution
 
 # Operational
 Topics that address operational/devops topics:
+* [Alter table name during runtime](https://github.com/derjust/spring-data-dynamodb/wiki/Alter-table-name-during-runtime)
 * [Amazon DynamoDB Accelerator (DAX)](https://github.com/derjust/spring-data-dynamodb/wiki/Amazon-DynamoDB-Accelerator-(DAX))
 * [Multi Repository configuration](https://github.com/derjust/spring-data-dynamodb/wiki/Multi-Repository-configuration)
