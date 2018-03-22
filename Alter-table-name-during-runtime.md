@@ -11,6 +11,12 @@ public class SomeEntity {
 
 The table names can be altered via an altered `DynamoDBMapperConfig` bean: 
 
+> **⚠️ Using the correct builder for `DynamoDBMapperConfig` is important! ⚠️**
+>
+> [`new DynamoDBMapperConfig.Builder()`](https://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/dynamodbv2/datamodeling/DynamoDBMapperConfig.Builder.html#Builder--) should be used to start with a [`DEFAULT`](https://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/dynamodbv2/datamodeling/DynamoDBMapperConfig.html#DEFAULT) configuration and only overriding fields that should differ - like [`TableNameOverride`](https://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/dynamodbv2/datamodeling/DynamoDBMapperConfig.Builder.html#withTableNameOverride-com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapperConfig.TableNameOverride-).
+>
+> Older versions of this sample code started with [`DynamoDBMapperConfig.builder()`](https://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/dynamodbv2/datamodeling/DynamoDBMapperConfig.html#builder--) which sets all fields to `null` potentially causing `NullPointerException`s later on!
+
 ```java
 @Configuration
 @EnableDynamoDBRepositories(
