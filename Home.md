@@ -9,6 +9,7 @@ How-Tos and explanations relevant during the implementation of DynamoDB solution
 * [DynamoDB Hash Key Example](https://github.com/derjust/spring-data-dynamodb/wiki/DynamoDB-Hash-Key-Example)
 * [DynamoDB GSI Example](https://github.com/derjust/spring-data-dynamodb/wiki/DynamoDB-GSI-Example)
 * [Query Size Limits and Pageable](https://github.com/derjust/spring-data-dynamodb/wiki/Query-Size-Limits-and-Pageable)
+* [Projections](https://github.com/derjust/spring-data-dynamodb/wiki/Projections)
 
 # Operational
 Topics that address operational/devops topics:
