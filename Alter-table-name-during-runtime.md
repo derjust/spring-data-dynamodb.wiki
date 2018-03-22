@@ -23,7 +23,7 @@ public class DynamoDBConfig {
         DynamoDBMapperConfig.Builder builder = new DynamoDBMapperConfig.Builder();
         // Inject the table name overrider bean
         builder.setTableNameOverride(tableNameOverrider);
-        return builder.build();
+        return DynamoDBMapperConfig.DEFAULT.merge(builder.build());
     }
     
     @Bean
