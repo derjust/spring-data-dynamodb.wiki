@@ -25,11 +25,13 @@ The table names can be altered via an altered `DynamoDBMapperConfig` bean:
 public class DynamoDBConfig {
     @Bean
     public DynamoDBMapperConfig dynamoDBMapperConfig(TableNameOverride tableNameOverrider) {
-        // Create basic DynamoDBMapperConfig builder
-        DynamoDBMapperConfig.Builder builder = new DynamoDBMapperConfig.Builder();
-        // Inject the table name overrider bean
-        builder.setTableNameOverride(tableNameOverrider);
-        return DynamoDBMapperConfig.DEFAULT.merge(builder.build());
+        // Create empty DynamoDBMapperConfig builder
+	DynamoDBMapperConfig.Builder builder = DynamoDBMapperConfig.builder();
+	// Inject the table name overrider bean
+	builder.setTableNameOverride(new TableNameOverride(tableNameOverrider));
+
+	// Sadly this is a @deprecated method but new DynamoDBMapperConfig.Builder() is incomplete compared to DynamoDBMapperConfig.DEFAULT
+	return new DynamoDBMapperConfig(DynamoDBMapperConfig.DEFAULT, builder.build());
     }
     
     @Bean
