@@ -1,6 +1,6 @@
 ## Introduction
 `spring-data-dynamodb` is compatible with [Spring Data REST](https://projects.spring.io/spring-data-rest/).
-It uses a [`PersistentEntityResourceAssembler`](https://docs.spring.io/spring-data/rest/docs/current/api/org/springframework/data/rest/webmvc/PersistentEntityResourceAssembler.html)` that requires the [`DynamoDBMappingContext`](https://github.com/derjust/spring-data-dynamodb/blob/master/src/main/java/org/socialsignin/spring/data/dynamodb/mapping/DynamoDBMappingContext.java) to be exposed as a Spring Bean.
+It uses a [`PersistentEntityResourceAssembler`](https://docs.spring.io/spring-data/rest/docs/current/api/org/springframework/data/rest/webmvc/PersistentEntityResourceAssembler.html) that requires the [`DynamoDBMappingContext`](https://github.com/derjust/spring-data-dynamodb/blob/master/src/main/java/org/socialsignin/spring/data/dynamodb/mapping/DynamoDBMappingContext.java) to be exposed as a Spring Bean.
 
 ## Usage
 To use `spring-data-rest`, an additional bean must be registered.
