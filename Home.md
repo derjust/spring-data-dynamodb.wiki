@@ -14,6 +14,7 @@ How-Tos and explanations relevant during the implementation of DynamoDB solution
 
 # Operational
 Topics that address operational/devops topics:
+* [Spring-Data REST](Spring-Data-REST)
 * [Alter table name during runtime](Alter-table-name-during-runtime)
 * [Amazon DynamoDB Accelerator (DAX)](Amazon-DynamoDB-Accelerator-(DAX))
 * [Multi Repository configuration](Multi-Repository-configuration)
