@@ -11,7 +11,8 @@ If such a bean is already available in the `ApplicationContext` it still has to 
 @EnableDynamoDBRepositories(mappingContextRef = "dynamoDBMappingContext")
 public class DynamoDBConfig {
 
-	/* other beans like AmazonDynamoDB */
+	/* ... other beans like AmazonDynamoDB ... */
+
         @Bean
         public DynamoDBMappingContext dynamoDBMappingContext() {
                return new DynamoDBMappingContext();
