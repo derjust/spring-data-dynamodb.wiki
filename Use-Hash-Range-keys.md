@@ -85,6 +85,10 @@ The `@Id` field does not need `get`ters/`set`ters - please remove them: Spring-D
 ### No field annotated with interface `org.springframework.data.annotation.Id` found!
 This error message is the bottom line if something is not properly annotated.
 
+### java.lang.NullPointerException at org.socialsignin.spring.data.dynamodb.repository.support.DynamoDBEntityMetadataSupport.getPropertyNameForAccessorMethod
+In your entity class, you may not have fields for the hash and range key fields.
+
+### Check list
 * You need a specialized class for your primary key. It needs 
   * to implement `Serializable` (only before Spring 5.0/Spring-Data 2.0!) and 
   * will have the fields, getters, and setters for your hash key field and range key field.
