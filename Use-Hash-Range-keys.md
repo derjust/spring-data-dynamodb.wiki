@@ -5,6 +5,7 @@ In the entity have a field annotated with `@Id` referencing a custom "key" class
 
 The background for this mumbojumbo is that Spring-Data requires to have a dedicated entity representing the key. As the `Repository.find()` method takes exactly one argument - `T` from the specific derived repository.
 Therefore the two fields, which constitute the key, have to be wrapped up in a single entity - the "key class" depicted above.
+This also applies to `delete` operations: If a combined key is used, also the `Repository.deleteById()` method must be used.
 
 # Example 
 ## Domain class
@@ -85,8 +86,12 @@ The `@Id` field does not need `get`ters/`set`ters - please remove them: Spring-D
 ### No field annotated with interface `org.springframework.data.annotation.Id` found!
 This error message is the bottom line if something is not properly annotated.
 
+### org.socialsignin.spring.data.dynamodb.exception.BatchDeleteException: Processing of entities failed!; nested exception is com.amazonaws.services.dynamodbv2.model.AmazonDynamoDBException: The provided key element does not match the schema
+This exception is thrown if a custom repository method is added in the style of `deleteByHashAndRangePropery(hashProperty, rangeProperty)`. To delete an entity via its combined key, the (built-in) `deleteById(keyClass)` method must be called.
+
+
 ### java.lang.NullPointerException at org.socialsignin.spring.data.dynamodb.repository.support.DynamoDBEntityMetadataSupport.getPropertyNameForAccessorMethod
-In your entity class, you may not have fields for the hash and range key fields.
+In the entity class, you may not have fields for the hash and range key fields.
 
 ### Check list
 * You need a specialized class for your primary key. It needs 
