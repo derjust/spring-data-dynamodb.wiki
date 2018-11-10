@@ -35,7 +35,7 @@ It is important to name the class implementing the custom interface the same as 
 ```java
 // Most important this class has to be named like the interface with an 'Impl' suffix
 // https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.single-repository-behavior
-public class DeviceValueAdditionRepositoryImpl implements DeviceValueAdditionRepository {
+public class DeviceValueRepositoryImpl implements DeviceValueAdditionRepository {
 
     // Inject everything you want as this is created like a normal bean
     @Autowired
