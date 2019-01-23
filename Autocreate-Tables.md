@@ -1,4 +1,4 @@
-(This feature is available since version `5.0.4`)
+(This feature is available since version `5.1.0`)
 
 The required tables for operation can be created during application startup.
 This feature is inspired by Hibernate's autocreate feature and provides the following functionality via the configuration properties with the defaults below:
