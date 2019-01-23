@@ -40,4 +40,4 @@ The capacity is not checked at all.
 # Creation
 If the table creation is required, the following defaults are applied:
 * All required GSIs' use `spring.data.dynamodb.entity2ddl.gsiProjectionType` as the projection
-* All required GIS's use `spring.data.dynamodb.entity2ddl.readCapacity`/`spring.data.dynamodb.entity2ddl.writeCapacity` for the capacity
+* All required GIS's use `spring.data.dynamodb.entity2ddl.readCapacity` / `spring.data.dynamodb.entity2ddl.writeCapacity` for the capacity
