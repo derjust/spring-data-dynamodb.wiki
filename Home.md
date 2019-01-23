@@ -11,6 +11,7 @@ How-Tos and explanations relevant during the implementation of DynamoDB solution
 * [DynamoDB GSI Example](DynamoDB-GSI-Example)
 * [Query Size Limits and Pageable](Query-Size-Limits-and-Pageable)
 * [Projections](Projections)
+* [Autocreate Tables](Autocreate-Tables)
 
 # Operational
 Topics that address operational/devops topics:
