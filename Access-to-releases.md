@@ -46,8 +46,8 @@ So it can be activated/deactivated via Maven's (https://maven.apache.org/guides/
 
 ```gradle
 maven {
-		url 'https://oss.sonatype.org/content/repositories/snapshots'
-	}
+  url 'https://oss.sonatype.org/content/repositories/snapshots'
+}
 ```
 
 ## Additional resources
