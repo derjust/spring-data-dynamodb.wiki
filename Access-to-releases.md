@@ -2,7 +2,7 @@ Regular releases are available via [Maven Central](http://mvnrepository.com/arti
 
 [`snapshot` releases](https://oss.sonatype.org/content/repositories/snapshots/com/github/derjust/spring-data-dynamodb/) are available via the OSSRH snapshot repository.
 
-Those `snapshot` releases are build straight from `master ` whenever there is PR merged. Even though `master` should be considered 'working' and is good for testing upcoming releases by no means any production-readiness can be assumed.
+Those `snapshot` releases are build straight from `master` whenever there is PR merged. Even though `master` should be considered 'working' and is good for testing upcoming releases by no means any production-readiness can be assumed.
 
 ## Maven
 ### via `pom.xml`
