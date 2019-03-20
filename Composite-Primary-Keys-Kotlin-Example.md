@@ -1,6 +1,8 @@
 # Overview
 
-This example demonstrates how to model DynamoDB HASH/RANGE partition keys using a SpringData-style composite primary key and Kotlin data classes. I built this example from sample code submitted by @rheber as part of issue #240 [Table with hash and range key in Kotlin](https://github.com/derjust/spring-data-dynamodb/issues/240) and it borrows largely from an existing wiki article which demonstrates the said mapping in Java: [Use Hash Range keys](https://github.com/derjust/spring-data-dynamodb/wiki/Use-Hash-Range-keys).
+This example demonstrates how to model DynamoDB HASH/RANGE partition keys using a SpringData-style composite primary key and Kotlin data classes. I built this example from sample code submitted by [@rheber](https://github.com/rheber) as part of issue #240: [Table with hash and range key in Kotlin](https://github.com/derjust/spring-data-dynamodb/issues/240).
+
+It also borrows largely from an existing wiki article which demonstrates the said mapping in Java: [Use Hash Range keys](https://github.com/derjust/spring-data-dynamodb/wiki/Use-Hash-Range-keys).
 
 ## Example
 
@@ -91,7 +93,7 @@ I tested the example above using:
 * Java Version: 1.8.0_201
 * Platform: Linux 4.15.0-46-generic
  
-Additionally, I created a JUnit 5 integration test that leverages the excellent [testcontainers](https://github.com/testcontainers/testcontainers-java) library to launch a [localstack](https://github.com/localstack/localstack) Docker container to emulate AWS DynamoDB in local mode. I am providing the test for illustration purposes only as it _does not run_ on its own.
+Additionally, I created a JUnit 5 integration test that leverages the excellent [testcontainers](https://github.com/testcontainers/testcontainers-java) library to launch a [localstack](https://github.com/localstack/localstack) Docker container to emulate AWS DynamoDB in local mode. I am providing the said test for illustration purposes only as it _does not run_ on its own.
 
 ### Integration Test
 
