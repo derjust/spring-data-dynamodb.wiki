@@ -49,9 +49,6 @@ class FoobarEntry(foobarEntryId: FoobarEntryId? = null) {
     @DynamoDBHashKey(attributeName = "foobarCode")
     fun getFoobarCode() = id.foobarCode
 
-    /**
-     * Convenience method used to set the `foobarCode` attribute of the composite ID field.
-     */
     fun setFoobarCode(foobarCode: String) {
         id.foobarCode = foobarCode
     }
@@ -59,9 +56,6 @@ class FoobarEntry(foobarEntryId: FoobarEntryId? = null) {
     @DynamoDBRangeKey(attributeName = "foobarKey")
     fun getFoobarKey() = id.foobarKey
 
-    /**
-     * Convenience method used to set the `foobarKey` attribute of the composite ID field.
-     */
     fun setFoobarKey(foobarKey: String) {
         id.foobarKey = foobarKey
     }
