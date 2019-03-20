@@ -40,22 +40,18 @@ import com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBTable
 import org.springframework.data.annotation.Id
 
 @DynamoDBTable(tableName = "Foobars")
-class FoobarEntry(
-    @field:Id
-    private var foobarEntryId: FoobarEntryId? = null
-) {
+class FoobarEntry(foobarEntryId: FoobarEntryId? = null) {
 
-    @get:DynamoDBIgnore
-    val id: FoobarEntryId by lazy {
-        if (foobarEntryId == null) {
-            foobarEntryId = FoobarEntryId()
-        }
-        foobarEntryId!!
-    }
+    @field:Id
+    @DynamoDBIgnore
+    val id: FoobarEntryId = foobarEntryId ?: FoobarEntryId()
 
     @DynamoDBHashKey(attributeName = "foobarCode")
     fun getFoobarCode() = id.foobarCode
 
+    /**
+     * Convenience method used to set the `foobarCode` attribute of the composite ID field.
+     */
     fun setFoobarCode(foobarCode: String) {
         id.foobarCode = foobarCode
     }
@@ -63,6 +59,9 @@ class FoobarEntry(
     @DynamoDBRangeKey(attributeName = "foobarKey")
     fun getFoobarKey() = id.foobarKey
 
+    /**
+     * Convenience method used to set the `foobarKey` attribute of the composite ID field.
+     */
     fun setFoobarKey(foobarKey: String) {
         id.foobarKey = foobarKey
     }
@@ -70,7 +69,7 @@ class FoobarEntry(
     @get:DynamoDBAttribute
     var foobarValue: String? = null
 
-    override fun toString() = "${javaClass.simpleName}[foobarEntryId=$foobarEntryId]"
+    override fun toString() = "${javaClass.simpleName}[id=$id]"
 }
 ```
 
