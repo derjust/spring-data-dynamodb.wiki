@@ -54,14 +54,14 @@ class FoobarEntry(
     }
 
     @DynamoDBHashKey(attributeName = "foobarCode")
-    fun getFoobarCode() = foobarEntryId?.foobarCode
+    fun getFoobarCode() = id.foobarCode
 
     fun setFoobarCode(foobarCode: String) {
         id.foobarCode = foobarCode
     }
 
     @DynamoDBRangeKey(attributeName = "foobarKey")
-    fun getFoobarKey() = foobarEntryId?.foobarKey
+    fun getFoobarKey() = id.foobarKey
 
     fun setFoobarKey(foobarKey: String) {
         id.foobarKey = foobarKey
