@@ -40,11 +40,11 @@ import com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBTable
 import org.springframework.data.annotation.Id
 
 @DynamoDBTable(tableName = "Foobars")
-class FoobarEntry(foobarEntryId: FoobarEntryId? = null) {
-
+data class FoobarEntry(
     @field:Id
     @DynamoDBIgnore
-    val id: FoobarEntryId = foobarEntryId ?: FoobarEntryId()
+    val id: FoobarEntryId = FoobarEntryId()
+) {
 
     @DynamoDBHashKey(attributeName = "foobarCode")
     fun getFoobarCode() = id.foobarCode
@@ -62,8 +62,6 @@ class FoobarEntry(foobarEntryId: FoobarEntryId? = null) {
 
     @get:DynamoDBAttribute
     var foobarValue: String? = null
-
-    override fun toString() = "${javaClass.simpleName}[id=$id]"
 }
 ```
 
@@ -122,14 +120,12 @@ class FoobarRepositoryTest : BaseDynamoDbIntegrationTest() {
 
     @Test
     fun `Test findAllByFoobarCode() query finder works as expected`() {
-        assertThat(foobarRepository.findAllByFoobarCode("1")).isNotEmpty.satisfies {
-            assertThat(it).hasOnlyOneElementSatisfying { entry ->
-                assertThat(entry.id.foobarCode).isEqualTo("1")
-                assertThat(entry.id.foobarKey).isEqualTo("key")
-                assertThat(entry.getFoobarCode()).isEqualTo("1")
-                assertThat(entry.getFoobarKey()).isEqualTo("key")
-                assertThat(entry.foobarValue).isEqualTo("value")
-            }
+        assertThat(foobarRepository.findAllByFoobarCode("1")).hasOnlyOneElementSatisfying { entry ->
+            assertThat(entry.id.foobarCode).isEqualTo("1")
+            assertThat(entry.id.foobarKey).isEqualTo("key")
+            assertThat(entry.getFoobarCode()).isEqualTo("1")
+            assertThat(entry.getFoobarKey()).isEqualTo("key")
+            assertThat(entry.foobarValue).isEqualTo("value")
         }
     }
 }
