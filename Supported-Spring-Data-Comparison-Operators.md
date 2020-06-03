@@ -41,6 +41,8 @@ There is support for Sort, but it will only work if it is performed on a RangeKe
 * Case insensitivity
 * Top
 * First
+* Like
+* Not like
 
 ## Notes
 
