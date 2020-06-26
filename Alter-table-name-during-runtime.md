@@ -27,11 +27,12 @@ public class DynamoDBConfig {
     public DynamoDBMapperConfig dynamoDBMapperConfig(TableNameOverride tableNameOverrider) {
         // Create empty DynamoDBMapperConfig builder
 	DynamoDBMapperConfig.Builder builder = new DynamoDBMapperConfig.Builder();
-	// Inject the table name overrider bean
-	builder.setTableNameOverride(new TableNameOverride(tableNameOverrider));
-
-	// Sadly this is a @deprecated method but new DynamoDBMapperConfig.Builder() is incomplete compared to DynamoDBMapperConfig.DEFAULT
-	return new DynamoDBMapperConfig(DynamoDBMapperConfig.DEFAULT, builder.build());
+	// Inject missing defaults from the deprecated method
+	builder.withTypeConverterFactory(DynamoDBTypeConverterFactory.standard());
+	builder.withTableNameResolver(DefaultTableNameResolver.INSTANCE);
+        // Inject the table name overrider bean
+	builder.withTableNameOverride(tableNameOverrider());
+	return builder.build();
     }
     
     @Bean
