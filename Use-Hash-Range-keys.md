@@ -42,7 +42,7 @@ public class Playlist {
 	}    
 ```
 ## Key class
-The key class itself has only the hash and range member fields including the `@DynamoDBHashKey` / `@DynamoDBRangehKey`  annotation *again* - this time without table column configuration.
+The key class itself has only the hash and range member fields including the `@DynamoDBHashKey` / `@DynamoDBRangeKey`  annotation *again* - this time without table column configuration.
 ```java
 public class PlaylistId implements Serializable {
 	private static final long serialVersionUID = 1L;
